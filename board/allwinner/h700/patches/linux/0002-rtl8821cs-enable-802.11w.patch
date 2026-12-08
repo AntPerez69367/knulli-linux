@@ -1,0 +1,16 @@
+Subject: [PATCH] rtl8821cs: enable 802.11w
+
+---
+diff --git a/drivers/net/wireless/rtl8821cs/Makefile b/drivers/net/wireless/rtl8821cs/Makefile
+index 6680674f9..726a74f37 100755
+--- a/drivers/net/wireless/rtl8821cs/Makefile
++++ b/drivers/net/wireless/rtl8821cs/Makefile
+@@ -66,7 +66,7 @@ CONFIG_RTW_CHPLAN = 0xFF
+ CONFIG_RTW_ADAPTIVITY_EN = disable
+ CONFIG_RTW_ADAPTIVITY_MODE = normal
+ CONFIG_SIGNAL_SCALE_MAPPING = n
+-CONFIG_80211W = n
++CONFIG_80211W = y
+ CONFIG_REDUCE_TX_CPU_LOADING = n
+ CONFIG_BR_EXT = y
+ CONFIG_TDLS = n

@@ -1,0 +1,18 @@
+Subject: [PATCH] net: phy: add shutdown callback to struct phy_driver
+
+The Anbernic H700 stock kernel carries this member. Without it the
+modversion CRCs of modules built from this tree do not match that kernel.
+
+---
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 867110c9d..61a3863a8 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -476,6 +476,7 @@ struct phy_driver {
+ 	 * up device-specific structures, if any
+ 	 */
+ 	int (*probe)(struct phy_device *phydev);
++	void (*shutdown)(struct phy_device *phydev);
+ 
+ 	/* PHY Power Management */
+ 	int (*suspend)(struct phy_device *phydev);
